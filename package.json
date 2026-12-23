@@ -1,0 +1,22 @@
+{
+  "name": "spotify-burnout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that tracks song skips on the Spotify web player and detects song burnout.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  }
+}

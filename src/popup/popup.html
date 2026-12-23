@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Song Burnout Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Song Burnout Tracker</h1>
+      <p id="summary" class="muted">Loading…</p>
+    </header>
+
+    <section id="reminders-section" hidden>
+      <h2>Ready to try again?</h2>
+      <ul id="reminders" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Cooling off</h2>
+      <p class="muted hint">Songs you've started skipping a lot more than before. Give them a break; you'll get a reminder after 3 weeks.</p>
+      <ul id="cooling" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Most skipped</h2>
+      <table id="most-skipped">
+        <thead>
+          <tr><th>Song</th><th class="num">Skips</th><th class="num">Rate</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <button id="export" type="button">Export JSON</button>
+      <button id="clear" type="button" class="danger">Clear data</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
