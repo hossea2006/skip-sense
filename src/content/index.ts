@@ -10,9 +10,9 @@ import { recordPlay } from "./recorder";
 
 const TICK_MS = 1000;
 const SAVE_PENDING_EVERY_TICKS = 5;
-const LOCK_NAME = "song-burnout-tracker";
+const LOCK_NAME = "skip-sense";
 
-const log = (...args: unknown[]) => console.info("%c[Burnout]", "color:#e8833a;font-weight:bold", ...args);
+const log = (...args: unknown[]) => console.info("%c[Skip Sense]", "color:#e8833a;font-weight:bold", ...args);
 
 async function runTracker(): Promise<void> {
   log("Tracking in this tab. Selector check:", checkSelectors());
@@ -85,7 +85,7 @@ async function runTracker(): Promise<void> {
         log("Extension was reloaded. Refresh this Spotify tab to keep tracking.");
         return;
       }
-      console.error("[Burnout]", error);
+      console.error("[Skip Sense]", error);
     } finally {
       busy = false;
     }

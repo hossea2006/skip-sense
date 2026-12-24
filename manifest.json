@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Song Burnout Tracker",
+  "name": "Skip Sense",
   "version": "0.1.0",
   "description": "Tracks song skips on the Spotify web player and tells you when you're burning out on a song.",
   "permissions": ["storage", "unlimitedStorage"],
@@ -13,6 +13,6 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Song Burnout Tracker"
+    "default_title": "Skip Sense"
   }
 }

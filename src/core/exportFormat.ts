@@ -1,7 +1,7 @@
 // The JSON export. Designed to load straight into pandas:
 //
 //   import json, pandas as pd
-//   data = json.load(open("spotify-burnout-export.json"))
+//   data = json.load(open("skip-sense-export.json"))
 //   df = pd.DataFrame(data["plays"])
 //
 // One row per play, flat fields only, with the label (skipped) and the
@@ -15,7 +15,7 @@ import type { PlayRecord } from "./types";
 export const EXPORT_SCHEMA_VERSION = 1;
 
 export interface ExportFile {
-  format: "song-burnout-tracker";
+  format: "skip-sense";
   schemaVersion: number;
   exportedAt: string;
   settings: {
@@ -30,7 +30,7 @@ export interface ExportFile {
 
 export function buildExport(plays: PlayRecord[], coolingOff: CoolingEntry[], now: Date): ExportFile {
   return {
-    format: "song-burnout-tracker",
+    format: "skip-sense",
     schemaVersion: EXPORT_SCHEMA_VERSION,
     exportedAt: now.toISOString(),
     settings: {
@@ -46,5 +46,5 @@ export function buildExport(plays: PlayRecord[], coolingOff: CoolingEntry[], now
 
 export function exportFileName(now: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
-  return `spotify-burnout-export-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
+  return `skip-sense-export-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
 }

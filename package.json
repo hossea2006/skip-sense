@@ -1,5 +1,5 @@
 {
-  "name": "spotify-burnout",
+  "name": "skip-sense",
   "version": "0.1.0",
   "private": true,
   "description": "Chrome extension that tracks song skips on the Spotify web player and detects song burnout.",

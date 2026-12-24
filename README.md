@@ -1,4 +1,4 @@
-# Song Burnout Tracker
+# Skip Sense
 
 A Chrome extension (Manifest V3, TypeScript) that tracks which songs you skip on the [Spotify web player](https://open.spotify.com) and notices when you're burning out on a song: when you've started skipping it far more than you used to.
 
@@ -14,8 +14,8 @@ It reads the player from the page, with no Spotify API and no account access. Al
 You need [Node.js](https://nodejs.org) 20+ and Chrome.
 
 ```bash
-git clone https://github.com/hossea2006/spotify-burnout.git
-cd spotify-burnout
+git clone https://github.com/hossea2006/skip-sense.git
+cd skip-sense
 npm install
 npm run build
 ```
@@ -41,7 +41,7 @@ Then by hand, in Chrome:
 
 | What to check | How |
 |---|---|
-| **It can read the player** | On open.spotify.com, open DevTools (`Cmd+Option+J`). You should see `[Burnout] Tracking in this tab. Selector check: {...}` with `true` for `title`, `position` and `duration`, then `[Burnout] Now tracking: <song>` when music plays. |
+| **It can read the player** | On open.spotify.com, open DevTools (`Cmd+Option+J`). You should see `[Skip Sense] Tracking in this tab. Selector check: {...}` with `true` for `title`, `position` and `duration`, then `[Skip Sense] Now tracking: <song>` when music plays. |
 | **Skips** | Let a song play past halfway, then press Next: `Saved: ... COMPLETED`. Press Next within a few seconds on the following song: `Saved: ... SKIPPED`. |
 | **Pause and seek** | Pause for a minute, or drag the progress bar to the end, then press Next. The `Xs of Ys` in the log only counts time actually heard. |
 | **Reload** | Reload the tab mid-song: `Resumed after reload`. Play a different song after reloading instead: the old play is saved as `INTERRUPTED`. |
@@ -108,7 +108,7 @@ Everything lives in `chrome.storage.local` (the `unlimitedStorage` permission li
 
 ```json
 {
-  "format": "song-burnout-tracker",
+  "format": "skip-sense",
   "schemaVersion": 1,
   "exportedAt": "2026-12-22T21:00:00.000Z",
   "settings": { "skipThreshold": 0.5, "burnoutRecentPlays": 10, "burnoutMinEarlierPlays": 5, "burnoutMinRateIncrease": 0.3 },
@@ -133,7 +133,7 @@ Loading it in Python:
 import json
 import pandas as pd
 
-with open("spotify-burnout-export-2026-12-22.json") as f:
+with open("skip-sense-export-2026-12-22.json") as f:
     data = json.load(f)
 
 df = pd.DataFrame(data["plays"])
